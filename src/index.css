@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Press Start 2P", ui-sans-serif;
+  --font-mono: "Space Mono", ui-monospace;
+  --color-magenta-500: #ff00ff;
+  --color-cyan-400: #00ffff;
+  --color-cyan-500: #00cccc;
+  --color-cyan-600: #009999;
+  --color-magenta-950: #660066;
+  --color-magenta-400: #ff33ff;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-cyan-400 font-mono;
+  }
+}
+
+.glitch-text {
+  @apply text-magenta-500 uppercase font-bold tracking-widest;
+  text-shadow: 2px 2px #00ffff, -2px -2px #ff00ff;
+}
+
+.glitch-border {
+  @apply border-2 border-cyan-500 shadow-[0_0_10px_#00ffff];
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.glitch-effect {
+  animation: glitch 0.5s infinite;
+}
